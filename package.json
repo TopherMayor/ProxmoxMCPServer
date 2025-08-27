@@ -1,0 +1,32 @@
+{
+    "name": "@example/proxmox-mcp-server",
+    "version": "1.0.0",
+    "description": "MCP Server for Proxmox Virtual Environment",
+    "main": "src/index.js",
+    "bin": {
+        "proxmox-mcp-server": "src/index.js"
+    },
+    "scripts": {
+        "start": "node src/index.js",
+        "dev": "node --watch src/index.js",
+        "test": "node test-server.js"
+    },
+    "keywords": [
+        "mcp",
+        "proxmox",
+        "virtualization",
+        "server"
+    ],
+    "author": "Proxmox MCP Implementation",
+    "license": "MIT",
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.0.0",
+        "axios": "^1.6.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0"
+    },
+    "files": [
+        "src/**/*"
+    ]
+}

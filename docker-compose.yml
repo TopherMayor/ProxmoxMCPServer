@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  proxmox-mcp-server:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PROXMOX_HOST=192.168.254.10
+      - PROXMOX_PORT=8006
+      - PROXMOX_API_TOKEN=
+      - PROXMOX_USER=root@pam
+      - PROXMOX_PASSWORD=
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "healthcheck.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
